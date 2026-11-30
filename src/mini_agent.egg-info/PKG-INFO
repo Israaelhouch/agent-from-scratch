@@ -1,0 +1,7 @@
+Metadata-Version: 2.4
+Name: mini-agent
+Version: 0.1.0
+Summary: A minimal AI agent built from scratch with native tool calling
+Requires-Python: >=3.10
+Requires-Dist: ollama
+Requires-Dist: requests

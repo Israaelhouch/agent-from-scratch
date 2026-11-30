@@ -1,9 +1,9 @@
 from ollama import chat
 
 from mini_agent.config import MAX_STEPS, MODEL, SYSTEM_PROMPT
-from mini_agent.tools import add
+from mini_agent.tools import calculate
 
-TOOLS = [add]
+TOOLS = [calculate]
 AVAILABLE_FUNCTIONS = {f.__name__: f for f in TOOLS}  # "add" -> add
 
 
