@@ -1,9 +1,6 @@
-from ollama import chat
+import sys
 
-MODEL = "qwen3:8b"
+from mini_agent.agent import run_agent
 
-response = chat(
-    model=MODEL,
-    messages=[{"role": "user", "content": "Say hello in one sentence."}],
-)
-print(response.message.content)
+task = sys.argv[1] if len(sys.argv) > 1 else "What is 11434 + 12341?"
+print("\nFINAL:", run_agent(task))
