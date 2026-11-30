@@ -3,6 +3,7 @@ import inspect
 from ollama import chat
 
 from mini_agent.config import MAX_STEPS, MODEL, SYSTEM_PROMPT
+from mini_agent.logging_utils import RunLogger
 from mini_agent.tools import calculate, read_file, web_search, write_file
 
 TOOLS = [calculate, read_file, write_file, web_search]
@@ -41,6 +42,10 @@ def _run_tool(name: str, args: dict) -> dict:
 
 def run_agent(task: str) -> str:
     """Run the agent loop on a task and return the final answer."""
+    logger = RunLogger()
+    logger.log("task", task=task, model=MODEL)
+    print(f"(log: {logger.path})")
+
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT},
         {"role": "user", "content": task},
@@ -63,10 +68,13 @@ def run_agent(task: str) -> str:
                         "The file was NOT changed. Do not retry; tell the user the existing file was kept."
                     }
                     print(f"Blocked {name}({args}) → {result}")
+                    blocked = True
                 else:
                     result = _run_tool(name, args)
                     print(f"Called {name}({args}) → {result}")
+                    blocked = False
 
+                logger.log("tool_call", step=step, tool=name, args=args, result=result, blocked=blocked)
                 messages.append(
                     {
                         "role": "tool",
@@ -75,8 +83,10 @@ def run_agent(task: str) -> str:
                     }
                 )
         else:
+            logger.log("final", step=step, answer=response.message.content)
             return response.message.content
 
+    logger.log("max_steps", step=MAX_STEPS)
     return "Stopped: reached the maximum number of steps without a final answer."
 
 

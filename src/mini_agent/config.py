@@ -2,6 +2,7 @@ from datetime import date
 from pathlib import Path
 
 WORKSPACE_DIR = Path(__file__).resolve().parents[2] / "workspace"
+LOGS_DIR = Path(__file__).resolve().parents[2] / "logs"
 MAX_READ_BYTES = 100_000
 
 
