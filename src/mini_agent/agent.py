@@ -1,10 +1,10 @@
 from ollama import chat
 
 from mini_agent.config import MAX_STEPS, MODEL, SYSTEM_PROMPT
-from mini_agent.tools import calculate
+from mini_agent.tools import calculate, read_file, write_file
 
-TOOLS = [calculate]
-AVAILABLE_FUNCTIONS = {f.__name__: f for f in TOOLS}  # "add" -> add
+TOOLS = [calculate, read_file, write_file]
+AVAILABLE_FUNCTIONS = {f.__name__: f for f in TOOLS}  # "calculate" -> calculate
 
 
 def run_agent(task: str) -> str:

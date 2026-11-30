@@ -4,3 +4,4 @@ __pycache__/
 workspace/
 .ruff_cache/
 .pytest_cache/
+scratch_*.py
