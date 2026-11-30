@@ -14,4 +14,4 @@ where = ["src"]
 
 [tool.ruff]
 line-length = 110
-extend-exclude = ["scratch_*.py"]
+extend-exclude = ["scratch"]
