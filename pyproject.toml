@@ -7,7 +7,7 @@ name = "mini-agent"
 version = "0.1.0"
 description = "A minimal AI agent built from scratch with native tool calling"
 requires-python = ">=3.10"
-dependencies = ["ollama", "requests", "simpleeval"]
+dependencies = ["ollama", "requests", "simpleeval", "ddgs"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

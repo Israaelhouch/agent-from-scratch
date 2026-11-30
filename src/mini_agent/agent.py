@@ -1,9 +1,9 @@
 from ollama import chat
 
 from mini_agent.config import MAX_STEPS, MODEL, SYSTEM_PROMPT
-from mini_agent.tools import calculate, read_file, write_file
+from mini_agent.tools import calculate, read_file, web_search, write_file
 
-TOOLS = [calculate, read_file, write_file]
+TOOLS = [calculate, read_file, write_file, web_search]
 AVAILABLE_FUNCTIONS = {f.__name__: f for f in TOOLS}  # "calculate" -> calculate
 
 
@@ -57,3 +57,6 @@ def run_agent(task: str) -> str:
             return response.message.content
 
     return "Stopped: reached the maximum number of steps without a final answer."
+
+
+
