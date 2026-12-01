@@ -3,9 +3,9 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "mini-agent"
+name = "agent-from-scratch"
 version = "0.1.0"
-description = "A minimal AI agent built from scratch with native tool calling"
+description = "A minimal AI agent built from scratch in Python: native tool calling with a local model, sandboxed tools, human approval, tests and evals"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = ["ollama", "simpleeval", "ddgs"]

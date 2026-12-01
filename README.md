@@ -1,4 +1,4 @@
-# Mini Agent
+# Agent from Scratch
 
 A small AI agent written from scratch in Python — no agent framework. It runs a local model through
 [Ollama](https://ollama.com) and uses native tool calling to search the web, do exact math, and read and write files
@@ -81,8 +81,8 @@ Requirements: Python 3.10+ and [Ollama](https://ollama.com).
 ```bash
 ollama pull qwen3:8b
 
-git clone https://github.com/<your-username>/mini-agent.git
-cd mini-agent
+git clone https://github.com/Israaelhouch/agent-from-scratch.git
+cd agent-from-scratch
 python -m venv venv
 source venv/bin/activate          # Windows: venv\Scripts\activate
 pip install -e ".[dev]"
@@ -125,7 +125,7 @@ same day). Details and caveats in [`evals/RESULTS.md`](evals/RESULTS.md).
 ## Project structure
 
 ```text
-mini-agent/
+agent-from-scratch/
 ├── main.py                  # command-line entry point
 ├── src/mini_agent/
 │   ├── agent.py             # the loop, safe tool runner, human approval
