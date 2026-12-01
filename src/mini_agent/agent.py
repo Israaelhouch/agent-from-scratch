@@ -1,4 +1,5 @@
 import inspect
+from collections.abc import Callable
 
 from ollama import chat
 
@@ -40,9 +41,17 @@ def _run_tool(name: str, args: dict) -> dict:
         return {"error": f"Tool '{name}' failed: {type(e).__name__}: {e}"}
 
 
-def run_agent(task: str) -> str:
-    """Run the agent loop on a task and return the final answer."""
-    logger = RunLogger()
+def run_agent(
+    task: str,
+    approve: Callable[[str, dict], bool] = _ask_user,
+    logger: RunLogger | None = None,
+) -> str:
+    """Run the agent loop on a task and return the final answer.
+
+    approve: decides risky tool calls (default: ask the human in the terminal).
+    logger: where to log the run (default: a new log file in logs/).
+    """
+    logger = logger or RunLogger()
     logger.log("task", task=task, model=MODEL)
     print(f"(log: {logger.path})")
 
@@ -62,7 +71,7 @@ def run_agent(task: str) -> str:
                 name = tc.function.name
                 args = tc.function.arguments
 
-                if _needs_approval(name, args) and not _ask_user(name, args):
+                if _needs_approval(name, args) and not approve(name, args):
                     result = {
                         "error": f"The user declined to overwrite '{args.get('path')}'. "
                         "The file was NOT changed. Do not retry; tell the user the existing file was kept."
