@@ -166,3 +166,7 @@ All failures found during development are documented in [`docs/failure-log.md`](
 - Read full web pages and verify each claim against its source (research agent)
 - Replace `ddgs` with an official search API
 - Larger eval set with more runs per task
+
+## License
+
+[MIT](LICENSE) © 2026 Israa Elhouch

@@ -7,6 +7,7 @@ name = "agent-from-scratch"
 version = "0.1.0"
 description = "A minimal AI agent built from scratch in Python: native tool calling with a local model, sandboxed tools, human approval, tests and evals"
 readme = "README.md"
+license = { text = "MIT" }
 requires-python = ">=3.10"
 dependencies = ["ollama", "simpleeval", "ddgs"]
 
