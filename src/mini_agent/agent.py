@@ -3,7 +3,7 @@ from collections.abc import Callable
 
 from ollama import chat
 
-from mini_agent.config import MAX_STEPS, MODEL, SYSTEM_PROMPT
+from mini_agent.config import DEBUG_CONTEXT, MAX_STEPS, MODEL, SYSTEM_PROMPT
 from mini_agent.logging_utils import RunLogger
 from mini_agent.tools import calculate, read_file, web_search, write_file
 
@@ -41,6 +41,17 @@ def _run_tool(name: str, args: dict) -> dict:
         return {"error": f"Tool '{name}' failed: {type(e).__name__}: {e}"}
 
 
+def _print_context(step: int, messages: list) -> None:
+    """Debug view: what the model receives at this step (tool schemas are sent separately)."""
+    print(f"=== CONTEXT at step {step}: {len(messages)} messages (+ {len(TOOLS)} tool schemas) ===")
+    for m in messages:
+        role = m["role"] if isinstance(m, dict) else m.role
+        content = (m["content"] if isinstance(m, dict) else m.content) or ""
+        calls = getattr(m, "tool_calls", None)
+        extra = f" + {len(calls)} tool call(s)" if calls else ""
+        print(f"  [{role}] {len(content)} chars{extra}: {content[:80]!r}")
+
+
 def run_agent(
     task: str,
     approve: Callable[[str, dict], bool] = _ask_user,
@@ -62,8 +73,18 @@ def run_agent(
 
     for step in range(1, MAX_STEPS + 1):
         print(f"\n--- Step {step} ---")
+        if DEBUG_CONTEXT:
+            _print_context(step, messages)
 
         response = chat(model=MODEL, messages=messages, tools=TOOLS)
+        print(f"(tokens: prompt={response.prompt_eval_count}, output={response.eval_count})")
+        logger.log(
+            "model_call",
+            step=step,
+            messages=len(messages),
+            prompt_tokens=response.prompt_eval_count,
+            output_tokens=response.eval_count,
+        )
         messages.append(response.message)
 
         if response.message.tool_calls:

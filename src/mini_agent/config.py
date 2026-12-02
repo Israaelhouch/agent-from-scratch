@@ -8,6 +8,7 @@ MAX_READ_BYTES = 100_000
 
 MODEL = os.getenv("MODEL", "qwen3:8b")
 MAX_STEPS = int(os.getenv("MAX_STEPS", "10"))
+DEBUG_CONTEXT = os.getenv("DEBUG_CONTEXT") == "1"  # print the context before each model call
 SYSTEM_PROMPT = (
     f"Today's date is {date.today().isoformat()}. "
     "You are a helpful agent. Use the available tools when needed. "
