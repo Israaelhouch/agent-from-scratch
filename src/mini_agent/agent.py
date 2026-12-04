@@ -47,9 +47,13 @@ def _print_context(step: int, messages: list) -> None:
     for m in messages:
         role = m["role"] if isinstance(m, dict) else m.role
         content = (m["content"] if isinstance(m, dict) else m.content) or ""
-        calls = getattr(m, "tool_calls", None)
-        extra = f" + {len(calls)} tool call(s)" if calls else ""
-        print(f"  [{role}] {len(content)} chars{extra}: {content[:80]!r}")
+        calls = getattr(m, "tool_calls", None) or []
+        thinking = getattr(m, "thinking", None) or ""
+        calls_text = " ".join(f"{c.function.name}({c.function.arguments})" for c in calls)
+        print(
+            f"  [{role}] content={len(content)} chars, tool_calls={len(calls_text)} chars, "
+            f"thinking={len(thinking)} chars: {content[:60]!r}"
+        )
 
 
 def run_agent(
